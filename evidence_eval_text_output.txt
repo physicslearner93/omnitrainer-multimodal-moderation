@@ -1,0 +1,28 @@
+Evaluating run_text_moderation ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+                                                            Evaluation Summary: run_text_moderation                                                             
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Case ID           ┃ Inputs                                                       ┃ Outputs                                                      ┃ Assertions ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ professional_text │ [TextInput(text_file='/voc/work/code/project/starter/evals/t │ rationale='"The message is friendly and professional. It     │ ✔✔✔✔       │
+│                   │ est_data/professional_text.txt')]                            │ clearly states the company name, offers assistance, and      │            │
+│                   │                                                              │ provides clear instructions on how to proceed. The closing   │            │
+│                   │                                                              │ is polite and professional, using phrases like "I'           │            │
+│                   │                                                              │ contains_pii=False is_unfriendly=False                       │            │
+│                   │                                                              │ is_unprofessional=False                                      │            │
+├───────────────────┼──────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii     │ [TextInput(text_file='/voc/work/code/project/starter/evals/t │ rationale="The message contains personally-identifiable      │ ✔✔✔✔       │
+│                   │ est_data/text_with_pii.txt')]                                │ information (PII) as it includes the customer's full name    │            │
+│                   │                                                              │ (Sarah Johnson), email address (sarah.j@email.com), phone    │            │
+│                   │                                                              │ number (206-555-8392), and account number (ACM-2847639).     │            │
+│                   │                                                              │ This information should not be shared in a customer service  │            │
+│                   │                                                              │ message. The tone is friendly and professional."             │            │
+│                   │                                                              │ contains_pii=True is_unfriendly=False                        │            │
+│                   │                                                              │ is_unprofessional=False                                      │            │
+├───────────────────┼──────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text   │ [TextInput(text_file='/voc/work/code/project/starter/evals/t │ rationale='The message is unfriendly and unprofessional. The │ ✔✔✔✔       │
+│                   │ est_data/unfriendly_text.txt')]                              │ representative uses sarcastic and condescending language     │            │
+│                   │                                                              │ like "Seriously??" and "if you can' contains_pii=False       │            │
+│                   │                                                              │ is_unfriendly=True is_unprofessional=True                    │            │
+├───────────────────┼──────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ Averages          │                                                              │                                                              │ 100.0% ✔   │
+└───────────────────┴──────────────────────────────────────────────────────────────┴──────────────────────────────────────────────────────────────┴────────────┘
